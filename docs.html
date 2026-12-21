@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توثيق · حاسبة مقاومة الحوائط وسمك العزل — Eng Amer Karim</title>
+<meta name="description" content="التوثيق الكامل لحاسبة العزل الحراري: مقاومة كل طبقة، مقاومة السطحين، معامل U، الحمل الحراري، استهلاك التكييف وتكلفته، وسُمك العزل المطلوب — الرموز والوحدات والمعادلات والمصادر وحدود الاستخدام ومثال محلول — Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Azl-Harari/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#101b2d;--line:#1e2f47;--ink:#e9f0fb;--mut:#96a7c2;--gold:#ffd08a;--mint:#8ff0b8;--blue:#9fc7ff}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#132340 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(9,16,29,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.back{margin-inline-start:auto;color:#cfe0ff;text-decoration:none;background:#16233a;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+.back:hover{border-color:#33507d}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#cfe0ff}
+p{color:#c8d6ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ul,ol{color:#c8d6ea;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #1a2942;vertical-align:top}
+th{background:#0d1930;color:#b9c9e4;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+code{background:#0b1626;border:1px solid #1d2f49;border-radius:6px;padding:1px 6px;font-size:.9em;color:#cfe6ff;direction:ltr;unicode-bidi:isolate}
+.eq{background:#0b1626;border:1px solid #1d2f49;border-inline-start:3px solid var(--blue);border-radius:10px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;
+ font-size:.92rem;color:#d8ecff;overflow-x:auto}
+.eq b{color:var(--gold)}
+.note{background:#0b1a2c;border:1px solid #1e3350;border-inline-start:3px solid var(--mint);border-radius:10px;padding:11px 14px;color:#c8d8ef;font-size:.92rem}
+.warn{background:#241a0d;border-color:#5a3f1c;border-inline-start-color:#ffb86b;color:#ffd9a8}
+.num{direction:ltr;display:inline-block}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#a9c4ea;text-decoration:none;margin-inline-end:12px}
+footer a:hover{color:#e8f0ff}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd"><div class="brand">Eng Amer Karim</div><a class="back" href="index.html">← رجوع للحاسبة</a></div>
+</header>
+<div class="wrap">
+  <h1>توثيق — حاسبة مقاومة الحوائط وسمك العزل</h1>
+  <p class="sub">كل رقم في الحاسبة مكتوب هنا بمعادلته ورمز كل متغير ووحدته، مع حدود الاستخدام ومثال محلول بالأرقام.</p>
+
+  <h2>الفكرة في سطرين</h2>
+  <p>كل طبقة في الحائط ليها مقاومة حرارية = سُمكها ÷ معامل توصيلها، ومجموع مقاومة الطبقات + مقاومة السطحين = المقاومة الكلية، ومقلوبها هو معامل الانتقال U. وبعدين الحمل الحراري = U × المساحة × فرق الحرارة، والكهرباء = الحمل × الساعات ÷ كفاءة التكييف.</p>
+
+  <h2>١. الرموز والوحدات</h2>
+  <div class="card"><table>
+    <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th></tr></thead><tbody>
+      <tr><td><code>d</code></td><td>سُمك الطبقة</td><td>سم <span class="num">(cm)</span></td></tr>
+      <tr><td><code>k</code></td><td>معامل التوصيل الحراري للمادة</td><td>W/م·ك</td></tr>
+      <tr><td><code>R</code></td><td>مقاومة الطبقة = d/k</td><td>م²·ك/و</td></tr>
+      <tr><td><code>R_si</code></td><td>مقاومة السطح الداخلي = <span class="num">0.13</span></td><td>م²·ك/و</td></tr>
+      <tr><td><code>R_se</code></td><td>مقاومة السطح الخارجي = <span class="num">0.04</span></td><td>م²·ك/و</td></tr>
+      <tr><td><code>R_t</code></td><td>المقاومة الكلية</td><td>م²·ك/و</td></tr>
+      <tr><td><code>U</code></td><td>معامل الانتقال الحراري = 1/R_t</td><td>W/م²·ك</td></tr>
+      <tr><td><code>A</code></td><td>مساحة الحائط</td><td>م²</td></tr>
+      <tr><td><code>ΔT</code></td><td>فرق حرارة الداخل والخارج</td><td>ك <span class="num">(K)</span></td></tr>
+      <tr><td><code>Q</code></td><td>الحمل الحراري</td><td>وات <span class="num">(W)</span></td></tr>
+      <tr><td><code>q</code></td><td>الحمل لكل متر مربع = U×ΔT</td><td>W/م²</td></tr>
+      <tr><td><code>COP</code></td><td>كفاءة التكييف</td><td>—</td></tr>
+      <tr><td><code>E</code></td><td>كهرباء التكييف شهريًا</td><td>ك.و.س <span class="num">(kWh)</span></td></tr>
+      <tr><td><code>U_t</code></td><td>هدف معامل الانتقال</td><td>W/م²·ك</td></tr>
+      <tr><td><code>d_ins</code></td><td>سُمك العزل المطلوب</td><td>سم</td></tr>
+    </tbody></table></div>
+
+  <h2>٢. المعادلات خطوة بخطوة</h2>
+  <h3>الخطوة ١ — مقاومة كل طبقة</h3>
+  <div class="eq">R_i = (d_i / 100) / k_i        (م²·ك/و)</div>
+  <p>السُمك بيتحول لمتر الأول. كل ما المادة أضعف في التوصيل (k أقل) والسُمك أكبر، المقاومة أعلى. الفوم k ≈ ٠٫٠٣٨ والبلوك ≈ ٠٫٥٥ — يعني الفوم أحسن من ١٤ ضعف لكل سنتيمتر.</p>
+  <h3>الخطوة ٢ — المقاومة الكلية</h3>
+  <div class="eq">R_t = R_si + ΣR_i + R_se</div>
+  <p>مقاومة السطحين هي طبقة الهواء الساكنة الملاصقة للوش، وبتتضاف دايمًا في حساب U.</p>
+  <h3>الخطوة ٣ — معامل الانتقال</h3>
+  <div class="eq">U = 1 / R_t        (W/م²·ك)</div>
+  <h3>الخطوة ٤ — الحمل الحراري</h3>
+  <div class="eq">q = U × ΔT     ·     Q = q × A     (وات)</div>
+  <p>ده الحمل اللي التكييف لازم يشيله من الحائط ده بس، مش كل الغرفة.</p>
+  <h3>الخطوة ٥ — الكهرباء والتكلفة</h3>
+  <div class="eq">E = Q × h × 30 / 1000 / COP      (ك.و.س/شهر)</div>
+  <div class="eq">التكلفة = E × سعر الكيلوواط</div>
+  <p>الـ COP معناه إن التكييف بيشيل حرارة أكتر من الكهرباء اللي بياخدها — ٣ يعني كل كيلوواط كهرباء بيشيل ٣ كيلوواط حرارة.</p>
+  <h3>الخطوة ٦ — سُمك العزل المطلوب</h3>
+  <div class="eq">R_need = 1/U_t − (R_t − R_ins)</div>
+  <div class="eq">d_ins = R_need × k_ins × 100      (سم)</div>
+  <p>بنشيل مقاومة العزل الحالية من المقاومة الكلية، ونشوف كام مقاومة ناقصة للوصول لهدف U، وبعدين نحولها لسُمك.</p>
+
+  <h2>٣. مثال محلول بالأرقام</h2>
+  <div class="card"><p>حائط: محارة خارجية <span class="num">2 cm</span> (k=0.72) · عزل EPS <span class="num">3 cm</span> (k=0.038) · بلوك أسمنتي <span class="num">20 cm</span> (k=0.55) · محارة داخلية <span class="num">2 cm</span> (k=0.72) · مساحة <span class="num">30 m²</span> · داخل <span class="num">24°</span> وخارج <span class="num">38°</span> · COP <span class="num">3</span> · <span class="num">12</span> ساعة/يوم · <span class="num">1.70</span> جنيه/ك.و.س · هدف U <span class="num">0.45</span>:</p>
+  <ul>
+    <li>المقاومات: <span class="num">0.028 + 0.789 + 0.364 + 0.028 = 1.209</span></li>
+    <li><span class="num">R_t = 1.209 + 0.13 + 0.04 = 1.379 m²·K/W</span> → <span class="num">U = 0.725 W/m²·K</span></li>
+    <li><span class="num">ΔT = 14 K</span> → <span class="num">q = 10.15 W/m²</span> · <span class="num">Q = 305 W</span></li>
+    <li><span class="num">E = 305 × 12 × 30 / 1000 / 3 = 37 kWh</span> → <span class="num">62</span> جنيه شهريًا</li>
+    <li>هدف <span class="num">U = 0.45</span>: <span class="num">R_need = 2.222 − 0.589 = 1.633</span> → عزل <span class="num">6.21 cm</span></li>
+  </ul></div>
+
+  <h2>٤. المصادر</h2>
+  <div class="card"><ul>
+    <li><b>قانون فورييه في الحالة المستقرة (R = d/k و U = 1/R_t):</b> أساس حساب الانتقال الحراري في الجوائط — علاقة فيزيائية مش رقم تجريبي.</li>
+    <li><b>مقاومة السطحين <span class="num">R_si = 0.13</span> و <span class="num">R_se = 0.04</span>:</b> قيم شائعة في مراجع حساب U للحوائط الرأسية (ISO 6946 ومراجع البناء المصرية بتستخدم نفس الرتبة). القيمة بتتغير مع سرعة الرياح واتجاه التدفق — استخدمنا القيم الشائعة للحالة الرأسية.</li>
+    <li><b>معاملات التوصيل: EPS <span class="num">0.038</span> · بلوك أسمنتي مفرّغ <span class="num">0.55</span> · طوب طفلي مثقّب <span class="num">0.75</span> · محارة أسمنتية <span class="num">0.72</span> · فوم بانل <span class="num">0.024</span> · صاج <span class="num">50</span>:</b> قيم مرجعية شائعة للمواد، وهي <b>تقديرية</b> — المُصنّع هو المرجع في منتجه (الكثافة والرطوبة بيغيّروا k).</li>
+    <li><b>COP ٣ للتكييف العادي و٤+ للإنفرتر:</b> مدى سوقي شائع.</li>
+    <li><b>هدف U <span class="num">0.45</span>:</b> رقم مقارنة شائع للحوائط الخارجية (٠٫٤–٠٫٦)؛ الحد الملزم هو الكود المحلي.</li>
+  </ul>
+  <div class="note warn">بصراحة: معاملات التوصيل ومقاومة السطحين أرقام <b>مرجعية تقديرية شائعة</b>، مش منقولة برقم صفحة أو جدول من كود أو شهادة منتج. الصفحة مش حساب مطابقة كودي: مفيش فيها جسور حرارية (كمرات وأعمدة وشبابيك) ولا تكاثف وبخار ماء ولا حمل شمسي ولا تهوية، وكل دول بيفرقوا في المبنى الحقيقي.</div></div>
+
+  <h2>٥. حدود الاستخدام</h2>
+  <div class="card"><ul>
+    <li><b>حائط واحد بس.</b> السقف والأرضية والشبابيك بره الحساب — والشباك العادي بيفقد أضعاف الحائط لنفس المساحة.</li>
+    <li><b>حالة مستقرة.</b> مفيش حساب سعة حرارية ولا تأخير زمني (phase shift) — المبنى الحقيقي بيستجيب ببطء.</li>
+    <li><b>مفيش جسور حرارية.</b> الكمرات والأعمدة وخلافه بتقلل أداء العزل الفعلي.</li>
+    <li><b>مفيش تكاثف.</b> الرطوبة بتقلل العزل وممكن تعمل تكاثف داخل الحائط — محتاج حاجز بخار وحساب نقطة الندى.</li>
+    <li><b>مفيش حمل شمسي ولا إشعاع.</b> الحائط المعرّض للشمس المباشرة بياخد حمل أعلى من الرقم ده.</li>
+    <li><b>مش مطابقة كودية.</b> الحد الأدنى لـ U والحد الأدنى لسُمك العزل بيحددهم الكود المحلي.</li>
+  </ul></div>
+
+  <h2>٦. حدود الإدخال</h2>
+  <div class="card"><table>
+    <thead><tr><th>المدخل</th><th>المدى</th><th>لو خرجت عن المدى</th></tr></thead><tbody>
+      <tr><td>مساحة الحائط</td><td><span class="num">5 – 200 m²</span></td><td>بتتقص على أقرب حد</td></tr>
+      <tr><td>سُمك العزل</td><td><span class="num">0 – 12 cm</span></td><td>بيتقص، وصفر = بدون عزل</td></tr>
+      <tr><td>حرارة الداخل / الخارج</td><td><span class="num">18 – 28</span> / <span class="num">2 – 48 °C</span></td><td>بتتقص على أقرب حد</td></tr>
+      <tr><td>هدف U</td><td><span class="num">0.25 – 1.0</span></td><td>بيتقص على أقرب حد</td></tr>
+      <tr><td>سعر الكهرباء</td><td><span class="num">0.5 – 6</span> جنيه/ك.و.س</td><td>بيتقص على أقرب حد</td></tr>
+      <tr><td>COP</td><td><span class="num">2 – 4.5</span></td><td>بيتقص على أقرب حد</td></tr>
+      <tr><td>ساعات التشغيل</td><td><span class="num">1 – 24</span></td><td>بتتقص على أقرب حد</td></tr>
+      <tr><td>خانة فاضية أو نص</td><td>—</td><td>بترجع للحد الأدنى بدل NaN</td></tr>
+    </tbody></table>
+    <p>مفيش حالة بتطلّع NaN أو بتعلّق الحساب. لو الحائط أحسن من هدف U، الحاسبة بتقول كده بدل ما تطلب سُمك عزل سالب.</p></div>
+
+  <div class="foot">Eng Amer Karim — حاسبة مقاومة الحوائط وسمك العزل · <a href="index.html">الحاسبة</a></div>
+</div>
+</body>
+</html>
